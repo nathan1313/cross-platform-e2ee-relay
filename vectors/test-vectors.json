@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "protocol": {
+    "hkdfInfo": "relay-e2ee-v1",
+    "safetyNumberDomainV1": "relay-e2ee-safety-number-v1",
+    "safetyNumberDomainV2": "relay-e2ee-safety-number-v2",
+    "signedPayloadDomainV1": "RELAY-E2EE-SIG-V1",
+    "curve": "P-256",
+    "cipher": "AES-256-GCM",
+    "nonceBytes": 12,
+    "gcmTagBytes": 16,
+    "publicKeyFormat": "ANSI X9.63 uncompressed (65 bytes, 0x04 || X || Y), Base64",
+    "signatureFormat": "ECDSA P-256 SHA-256 IEEE P1363 raw (64 bytes, r || s), Base64"
+  },
+  "envelopeVectors": [
+    {
+      "name": "standard_ascii",
+      "hkdfInfo": "relay-e2ee-v1",
+      "recipientPrivateKeyJwk": {
+        "key_ops": [
+          "deriveBits"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "su_ncjOqEZWgJcXpYHlsOerKcwUff7k4OYJMrnz-Jw8",
+        "y": "FgQQ2XyFVd1ZlBWv5SdkpYF5RMp4uorNjvCRSAsRA7c",
+        "crv": "P-256",
+        "d": "JSp6VMs6hKDweL472o1ezkf6X8OQHjwAM_C-BUry8hU"
+      },
+      "recipientPrivateScalarB64": "JSp6VMs6hKDweL472o1ezkf6X8OQHjwAM/C+BUry8hU=",
+      "recipientPublicKeyX963B64": "BLLv53IzqhGVoCXF6WB5bDnqynMFH3+5ODmCTK58/icPFgQQ2XyFVd1ZlBWv5SdkpYF5RMp4uorNjvCRSAsRA7c=",
+      "ephemeralPrivateKeyJwk": {
+        "key_ops": [
+          "deriveBits"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "yyg9oUmMusazVDlP5REdjbceJrC2vSoyJZePo1wvRFY",
+        "y": "Yx3hScQ5LnZkxCNB-HdaJTzORlscweHFZJJuJvVnT8E",
+        "crv": "P-256",
+        "d": "YMwcxfPHyJvFWIj3hmrpHvtVCZ_WKQNj_geQQxSzkWM"
+      },
+      "ephemeralPrivateScalarB64": "YMwcxfPHyJvFWIj3hmrpHvtVCZ/WKQNj/geQQxSzkWM=",
+      "ephemeralPublicKeyX963B64": "BMsoPaFJjLrGs1Q5T+URHY23Hiawtr0qMiWXj6NcL0RWYx3hScQ5LnZkxCNB+HdaJTzORlscweHFZJJuJvVnT8E=",
+      "nonceB64": "AAECAwQFBgcICQoL",
+      "plaintext": "Meeting moved to 15:00 UTC.",
+      "expectedEnvelopeB64": "BMsoPaFJjLrGs1Q5T+URHY23Hiawtr0qMiWXj6NcL0RWYx3hScQ5LnZkxCNB+HdaJTzORlscweHFZJJuJvVnT8EAAQIDBAUGBwgJCgsQj3pdEVhnqWWTOKW4jCLhjxF9Ck/fbM3DO9hj98uJgzqGqToIxi8dEx+F"
+    },
+    {
+      "name": "unicode_multibyte_emoji",
+      "hkdfInfo": "relay-e2ee-v1",
+      "recipientPrivateKeyJwk": {
+        "key_ops": [
+          "deriveBits"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "50hcfXlRa2qdvIr79KgBKOCDLxvTB56I-GBaBNMhvMA",
+        "y": "3gQ_8oWOiga8xcWOpjSemgZncg9kdQFgpIV3y1TgxJo",
+        "crv": "P-256",
+        "d": "U4HoeGpqrv1T1o0o5b87alxSWh2Xi1HxPGRCp-f02nE"
+      },
+      "recipientPrivateScalarB64": "U4HoeGpqrv1T1o0o5b87alxSWh2Xi1HxPGRCp+f02nE=",
+      "recipientPublicKeyX963B64": "BOdIXH15UWtqnbyK+/SoASjggy8b0weeiPhgWgTTIbzA3gQ/8oWOiga8xcWOpjSemgZncg9kdQFgpIV3y1TgxJo=",
+      "ephemeralPrivateKeyJwk": {
+        "key_ops": [
+          "deriveBits"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "cmDaZna62j8cc0Zvb0sP9ALNlmMDhhN54CqFFBBgnX4",
+        "y": "cgpZlLYty92DuIhtj4e2P-qwHKyXs6E3KQyqcDYlQmk",
+        "crv": "P-256",
+        "d": "0RNlVOksr6OsvyhcQejq0EdMtFXNLxpfCHMXKLNffNU"
+      },
+      "ephemeralPrivateScalarB64": "0RNlVOksr6OsvyhcQejq0EdMtFXNLxpfCHMXKLNffNU=",
+      "ephemeralPublicKeyX963B64": "BHJg2mZ2uto/HHNGb29LD/QCzZZjA4YTeeAqhRQQYJ1+cgpZlLYty92DuIhtj4e2P+qwHKyXs6E3KQyqcDYlQmk=",
+      "nonceB64": "ECAwQFBgcICQoLDA",
+      "plaintext": "Héllo 世界 — café 🔐🚀",
+      "expectedEnvelopeB64": "BHJg2mZ2uto/HHNGb29LD/QCzZZjA4YTeeAqhRQQYJ1+cgpZlLYty92DuIhtj4e2P+qwHKyXs6E3KQyqcDYlQmkQIDBAUGBwgJCgsMBTreHmtsc/0+tZ/C0OqVBndAwcPOX8KRzKtqAuVQTJCckNgGzUpw9MQL0EoHUycKU="
+    },
+    {
+      "name": "empty_plaintext_min_envelope",
+      "hkdfInfo": "relay-e2ee-v1",
+      "recipientPrivateKeyJwk": {
+        "key_ops": [
+          "deriveBits"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "su_ncjOqEZWgJcXpYHlsOerKcwUff7k4OYJMrnz-Jw8",
+        "y": "FgQQ2XyFVd1ZlBWv5SdkpYF5RMp4uorNjvCRSAsRA7c",
+        "crv": "P-256",
+        "d": "JSp6VMs6hKDweL472o1ezkf6X8OQHjwAM_C-BUry8hU"
+      },
+      "recipientPrivateScalarB64": "JSp6VMs6hKDweL472o1ezkf6X8OQHjwAM/C+BUry8hU=",
+      "recipientPublicKeyX963B64": "BLLv53IzqhGVoCXF6WB5bDnqynMFH3+5ODmCTK58/icPFgQQ2XyFVd1ZlBWv5SdkpYF5RMp4uorNjvCRSAsRA7c=",
+      "ephemeralPrivateKeyJwk": {
+        "key_ops": [
+          "deriveBits"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "EB6dkK3QTvWyT6fvarJfplLDmkEI5Yg_wiFgYvrgAqo",
+        "y": "jhN38s0frhjbezOlNa0OTX-uei0aoGG7u_c4AU-czI4",
+        "crv": "P-256",
+        "d": "hMzfSVhEWSuLJUlOL4GJgxVgwxwjsntw85WaGFLuCl4"
+      },
+      "ephemeralPrivateScalarB64": "hMzfSVhEWSuLJUlOL4GJgxVgwxwjsntw85WaGFLuCl4=",
+      "ephemeralPublicKeyX963B64": "BBAenZCt0E71sk+n72qyX6ZSw5pBCOWIP8IhYGL64AKqjhN38s0frhjbezOlNa0OTX+uei0aoGG7u/c4AU+czI4=",
+      "nonceB64": "WlpaWlpaWlpaWlpa",
+      "plaintext": "",
+      "expectedEnvelopeB64": "BBAenZCt0E71sk+n72qyX6ZSw5pBCOWIP8IhYGL64AKqjhN38s0frhjbezOlNa0OTX+uei0aoGG7u/c4AU+czI5aWlpaWlpaWlpaWlrWlPnEQIupC1+N482UFufs"
+    },
+    {
+      "name": "signed_inner_json_payload",
+      "hkdfInfo": "relay-e2ee-v1",
+      "recipientPrivateKeyJwk": {
+        "key_ops": [
+          "deriveBits"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "50hcfXlRa2qdvIr79KgBKOCDLxvTB56I-GBaBNMhvMA",
+        "y": "3gQ_8oWOiga8xcWOpjSemgZncg9kdQFgpIV3y1TgxJo",
+        "crv": "P-256",
+        "d": "U4HoeGpqrv1T1o0o5b87alxSWh2Xi1HxPGRCp-f02nE"
+      },
+      "recipientPrivateScalarB64": "U4HoeGpqrv1T1o0o5b87alxSWh2Xi1HxPGRCp+f02nE=",
+      "recipientPublicKeyX963B64": "BOdIXH15UWtqnbyK+/SoASjggy8b0weeiPhgWgTTIbzA3gQ/8oWOiga8xcWOpjSemgZncg9kdQFgpIV3y1TgxJo=",
+      "ephemeralPrivateKeyJwk": {
+        "key_ops": [
+          "deriveBits"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "5YGpxImHO2X-T8WmUlnxQbF2zremPERMMmCkBFGGs5c",
+        "y": "GWOpJe-wBtmHf5mqbduiA-c7T8RbphbZ8_EdLv-Tj-Y",
+        "crv": "P-256",
+        "d": "DHAUW6zAPpwhM9zJwel_UPxFA5A8pbgh-JI1ePBi1gg"
+      },
+      "ephemeralPrivateScalarB64": "DHAUW6zAPpwhM9zJwel/UPxFA5A8pbgh+JI1ePBi1gg=",
+      "ephemeralPublicKeyX963B64": "BOWBqcSJhztl/k/FplJZ8UGxds63pjxETDJgpARRhrOXGWOpJe+wBtmHf5mqbduiA+c7T8RbphbZ8/EdLv+Tj+Y=",
+      "nonceB64": "//79/Pv6+fj39vX0",
+      "plaintext": "{\"v\":1,\"mid\":\"msg-0001-vector\",\"t\":1767120000000,\"body\":\"Line 1\\nLine 2 — end-to-end verified.\"}",
+      "expectedEnvelopeB64": "BOWBqcSJhztl/k/FplJZ8UGxds63pjxETDJgpARRhrOXGWOpJe+wBtmHf5mqbduiA+c7T8RbphbZ8/EdLv+Tj+b//v38+/r5+Pf29fSphtfzknlOpsDqW6JqbtV0+e1rsPpixVrrLZLWqRBq1PMOpMt99y54rjgnMm/7kM2BMSaORAsiWj+X0aMk7Kh/4eOhXfUIGVy33oeW5sh6LyUEV2Nl4xEt3zle1VxdELDsqwibr45zm6UW6DkcohUEr1I="
+    }
+  ],
+  "safetyNumberVectors": [
+    {
+      "name": "v1_agreement_keys_only",
+      "localPublicKeyB64": "BOdIXH15UWtqnbyK+/SoASjggy8b0weeiPhgWgTTIbzA3gQ/8oWOiga8xcWOpjSemgZncg9kdQFgpIV3y1TgxJo=",
+      "remotePublicKeyB64": "BLLv53IzqhGVoCXF6WB5bDnqynMFH3+5ODmCTK58/icPFgQQ2XyFVd1ZlBWv5SdkpYF5RMp4uorNjvCRSAsRA7c=",
+      "localIdentityKeyB64": null,
+      "remoteIdentityKeyB64": null,
+      "expectedSafetyNumber": "60850 57425 64561 17050 07642 34909 17161 58033 23313 09042 60031 26313"
+    },
+    {
+      "name": "v2_with_identity_keys",
+      "localPublicKeyB64": "BOdIXH15UWtqnbyK+/SoASjggy8b0weeiPhgWgTTIbzA3gQ/8oWOiga8xcWOpjSemgZncg9kdQFgpIV3y1TgxJo=",
+      "remotePublicKeyB64": "BLLv53IzqhGVoCXF6WB5bDnqynMFH3+5ODmCTK58/icPFgQQ2XyFVd1ZlBWv5SdkpYF5RMp4uorNjvCRSAsRA7c=",
+      "localIdentityKeyB64": "BAhu/TuD9798npqUHoVwGoBfrXKkGe0D5ynvpEia+gCyHPKKshnEvvLmAZeKDdm8rxOPVYRWtWv1J9c/QUD3PnU=",
+      "remoteIdentityKeyB64": "BCkLaa1k9Hyaf6ED/xYchlftAfPPWgPrfRTQ3Kc3jTfi4ByNkgqxv1DzYWpFNlXH45xJ5cQNDt7JPINwmMkeCR8=",
+      "expectedSafetyNumber": "03300 18754 64292 60770 51292 33208 60097 49311 53275 62565 25593 20033"
+    },
+    {
+      "name": "v1_identical_keys",
+      "localPublicKeyB64": "BOdIXH15UWtqnbyK+/SoASjggy8b0weeiPhgWgTTIbzA3gQ/8oWOiga8xcWOpjSemgZncg9kdQFgpIV3y1TgxJo=",
+      "remotePublicKeyB64": "BOdIXH15UWtqnbyK+/SoASjggy8b0weeiPhgWgTTIbzA3gQ/8oWOiga8xcWOpjSemgZncg9kdQFgpIV3y1TgxJo=",
+      "localIdentityKeyB64": null,
+      "remoteIdentityKeyB64": null,
+      "expectedSafetyNumber": "64588 25090 61090 03120 40073 29411 19961 22380 27558 57678 14039 42393"
+    }
+  ],
+  "signatureVectors": {
+    "rawEcdsaP256": {
+      "senderPublicKeyX963B64": "BAhu/TuD9798npqUHoVwGoBfrXKkGe0D5ynvpEia+gCyHPKKshnEvvLmAZeKDdm8rxOPVYRWtWv1J9c/QUD3PnU=",
+      "messageUtf8": "Cross-platform ECDSA P-256 IEEE P1363 vector — 2026",
+      "signatureP1363B64": "ifguWXQAtdnYTbhmHfwMC40Sao8FyZfssfG33xT9nykZyfV+EeFRPYUI9b9y0hTQjBF4qZCiGLXshCx2Kh5R4g=="
+    },
+    "signedPayloadV1": {
+      "senderPublicKeyX963B64": "BAhu/TuD9798npqUHoVwGoBfrXKkGe0D5ynvpEia+gCyHPKKshnEvvLmAZeKDdm8rxOPVYRWtWv1J9c/QUD3PnU=",
+      "payload": {
+        "messageId": "550e8400-e29b-41d4-a716-446655440000",
+        "sentAtMs": 1767120000000,
+        "recipientPublicKeyX963B64": "BLLv53IzqhGVoCXF6WB5bDnqynMFH3+5ODmCTK58/icPFgQQ2XyFVd1ZlBWv5SdkpYF5RMp4uorNjvCRSAsRA7c=",
+        "body": "Authenticated message bound to recipient key and message ID."
+      },
+      "canonicalUtf8": "RELAY-E2EE-SIG-V1\n550e8400-e29b-41d4-a716-446655440000\n1767120000000\nBLLv53IzqhGVoCXF6WB5bDnqynMFH3+5ODmCTK58/icPFgQQ2XyFVd1ZlBWv5SdkpYF5RMp4uorNjvCRSAsRA7c=\nAuthenticated message bound to recipient key and message ID.",
+      "signatureP1363B64": "S657H1fMFUBCwJAQp35w6fnoYf5YT5C3VEMxU6mb5LQTXq8m1fnT5AHSjNSNcJSOJwC3e42qMak1it87eLj7JA=="
+    }
+  }
+}

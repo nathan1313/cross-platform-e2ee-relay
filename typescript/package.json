@@ -1,0 +1,28 @@
+{
+  "name": "cross-platform-e2ee-relay",
+  "version": "1.0.0",
+  "description": "Zero-dependency cross-platform E2EE envelope encryption (P-256 ECDH + HKDF-SHA256 + AES-256-GCM), safety numbers, and P-256 ECDSA signatures across WebCrypto, Apple CryptoKit, and JVM/Android JCA.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
