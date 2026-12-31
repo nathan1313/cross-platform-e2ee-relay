@@ -4,6 +4,23 @@ Zero-dependency, byte-for-byte interoperable end-to-end encryption across **Type
 
 Built for zero-knowledge store-and-forward relays (e.g., Cloudflare Workers + iOS + Android) where servers route opaque ciphertext and never hold client private keys.
 
+## Protocol Flow
+
+```mermaid
+sequenceDiagram
+    participant S as Sender (Swift CryptoKit / Kotlin JCA / WebCrypto)
+    participant R as Untrusted Store-and-Forward Relay
+    participant D as Recipient (Swift CryptoKit / Kotlin JCA / WebCrypto)
+
+    Note over S,D: Out-of-band verification via 60-digit SafetyNumber (SHA-256 over sorted X9.63 keys)
+    S->>S: Sign canonical payload with ECDSA P-256 (64B IEEE P1363)
+    S->>S: Ephemeral ECDH P-256 -> HKDF-SHA256 -> AES-256-GCM seal
+    S->>R: base64(ephemeralPub[65] || nonce[12] || ciphertext || tag[16])
+    Note over R: Relay sees opaque ciphertext only (zero private keys)
+    R->>D: Deliver sealed envelope
+    D->>D: ECDH + HKDF-SHA256 + AES-256-GCM open -> verify ECDSA P-256 signature
+```
+
 ## What's Included
 
 | Primitive | Algorithm & Wire Format | Purpose |
